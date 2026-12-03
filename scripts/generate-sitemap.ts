@@ -3,7 +3,6 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 
-// TODO: replace with your project URL once a project name or custom domain is set.
 const BASE_URL = "";
 
 interface SitemapEntry {
@@ -15,22 +14,27 @@ interface SitemapEntry {
 
 const staticRoutes: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
-  { path: "/about", changefreq: "monthly", priority: "0.7" },
-  { path: "/experience", changefreq: "monthly", priority: "0.7" },
-  { path: "/case-studies", changefreq: "monthly", priority: "0.9" },
-  { path: "/services", changefreq: "monthly", priority: "0.9" },
-  { path: "/blog", changefreq: "weekly", priority: "0.8" },
-  { path: "/contact", changefreq: "yearly", priority: "0.6" },
-  { path: "/resume", changefreq: "monthly", priority: "0.8" },
+  { path: "/case-studies", changefreq: "monthly", priority: "0.95" },
+  { path: "/portfolio", changefreq: "monthly", priority: "0.9" },
+  { path: "/experience", changefreq: "monthly", priority: "0.85" },
+  { path: "/resume", changefreq: "monthly", priority: "0.9" },
+  { path: "/about", changefreq: "monthly", priority: "0.75" },
+  { path: "/contact", changefreq: "yearly", priority: "0.7" },
 ];
 
-const caseStudySlugs = ["d2c-fitness-93-leads", "b2b-saas-pipeline", "ecom-scale-2x"];
-const blogSlugs = ["server-side-tagging-primer", "creative-velocity-beats-budget", "attribution-is-a-conversation", "ga4-mistakes"];
+const caseStudySlugs = [
+  "meta-ads-fertility-full-funnel",
+  "google-ads-healthcare-restructure",
+  "multi-brand-agency-growth-leadership",
+];
 
 const entries: SitemapEntry[] = [
   ...staticRoutes,
-  ...caseStudySlugs.map((s) => ({ path: `/case-studies/${s}`, changefreq: "monthly" as const, priority: "0.7" })),
-  ...blogSlugs.map((s) => ({ path: `/blog/${s}`, changefreq: "monthly" as const, priority: "0.6" })),
+  ...caseStudySlugs.map((s) => ({
+    path: `/case-studies/${s}`,
+    changefreq: "monthly" as const,
+    priority: "0.85",
+  })),
 ];
 
 function generateSitemap(entries: SitemapEntry[]) {

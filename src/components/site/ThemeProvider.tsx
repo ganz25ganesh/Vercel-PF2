@@ -17,7 +17,7 @@ function applyTheme(theme: Theme) {
   root.classList.toggle("light", theme === "light");
   root.style.colorScheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#0A0A0F" : "#FFFFFF");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#0B0E14" : "#FAF7F2");
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

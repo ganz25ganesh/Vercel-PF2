@@ -3,15 +3,10 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Briefcase,
-  Users,
-  Target,
-  LineChart,
-  MousePointerClick,
-  Workflow,
-  Sparkles,
-  Quote,
-  Star,
   FileText,
+  GraduationCap,
+  Layers,
+  PlayCircle,
   TrendingUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,36 +18,31 @@ import GlassCard from "@/components/site/GlassCard";
 import StatCounter from "@/components/site/StatCounter";
 import Marquee from "@/components/site/Marquee";
 import Timeline from "@/components/site/Timeline";
-import { usePortfolioMode } from "@/components/site/ModeProvider";
 import {
+  adPosters,
+  adReels,
+  agencyBrands,
   caseStudies,
-  faqs,
+  certifications,
+  education,
   recruiterFaqs,
   recruiterSnapshot,
-  posts,
-  services,
-  skills,
-  testimonials,
-  certifications,
   site,
+  skills,
 } from "@/data/site";
 
-const iconMap = { Target, LineChart, MousePointerClick, Workflow } as const;
-
 export default function Index() {
-  const { isRecruiter, setMode } = usePortfolioMode();
-  const activeFaqs = isRecruiter ? recruiterFaqs : faqs;
-
   return (
     <>
       <Seo
         title={`${site.name} — ${site.role}`}
-        description="Scaling businesses through data-driven performance marketing. ₹10Cr+ managed, 20+ brands, 100+ campaigns."
+        description="Performance Marketing Specialist managing ₹10L–12L+/month across Google Ads & Meta Ads, backed by 4 years of engineering experience at Tech Mahindra."
         path="/"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Person",
           name: site.name,
+          alternateName: site.shortName,
           jobTitle: site.role,
           url: "/",
         }}
@@ -61,230 +51,171 @@ export default function Index() {
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-hero pointer-events-none" aria-hidden />
-        <div className="container-wide relative pt-16 pb-24 md:pt-28 md:pb-32">
+        <div className="container-wide relative pt-16 pb-20 md:pt-24 md:pb-28">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.55 }}
             className="mx-auto max-w-4xl text-center space-y-6"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-secondary/40 backdrop-blur px-4 py-1.5 text-xs font-medium">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inset-0 rounded-full bg-success animate-glow-pulse" />
-                <span className="relative rounded-full h-2 w-2 bg-success" />
-              </span>
-              <span className="text-muted-foreground">
-                {isRecruiter ? site.recruiterAvailability : site.availability}
-              </span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-semibold tracking-tight text-balance">
-              <span className="text-gradient">Scaling Businesses</span>
-              <br />
-              Through Data-Driven
-              <br />
-              Performance Marketing
-            </h1>
-            <p className="mx-auto max-w-2xl text-base md:text-lg text-muted-foreground text-balance">
-              {isRecruiter
-                ? site.recruiterSummary
-                : `I'm ${site.name} — a performance marketer & MarTech operator who's managed ₹10Cr+ in ad spend across 20+ brands. I turn ambiguous funnels into predictable pipelines.`}
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
+              {site.name} · {site.availability}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
-              {isRecruiter ? (
-                <>
-                  <Button asChild variant="hero" size="xl">
-                    <Link to="/resume">
-                      <FileText className="h-4 w-4" /> View Resume &amp; CV
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline-glow" size="xl">
-                    <Link to="/case-studies">
-                      <TrendingUp className="h-4 w-4" /> Explore Case Studies
-                    </Link>
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button asChild variant="hero" size="xl">
-                    <Link to="/resume">
-                      <Briefcase className="h-4 w-4" /> Hire Me — Full-time
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline-glow" size="xl">
-                    <Link to="/services">
-                      <Users className="h-4 w-4" /> Work With Me — Freelance
-                    </Link>
-                  </Button>
-                </>
-              )}
+
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-semibold tracking-tight text-balance leading-[1.06]">
+              Full-funnel paid media &amp; tracking that{" "}
+              <span className="editorial-accent">actually</span> scales.
+            </h1>
+
+            <p className="mx-auto max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed text-balance">
+              Performance Marketing Specialist owning ₹10L–12L+/month across Google Ads &amp; Meta Ads — backed by 4 years of software &amp; API engineering at Tech Mahindra and prior leadership of a 17-member agency growth team.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+              <Button id="hero-case-studies-cta" asChild variant="hero" size="xl">
+                <Link to="/case-studies">
+                  <TrendingUp className="h-4 w-4" /> Explore Case Studies
+                </Link>
+              </Button>
+              <Button id="hero-portfolio-cta" asChild variant="outline-glow" size="xl">
+                <Link to="/portfolio">
+                  <Layers className="h-4 w-4" /> Creative Portfolio
+                </Link>
+              </Button>
+              <Button id="hero-resume-cta" asChild variant="ghost" size="xl">
+                <Link to="/resume">
+                  <FileText className="h-4 w-4" /> Printable Resume
+                </Link>
+              </Button>
             </div>
           </motion.div>
-
-          {/* Floating gradient orbs */}
-          <div className="absolute -z-10 top-20 -left-20 h-72 w-72 rounded-full bg-primary/30 blur-3xl animate-float" aria-hidden />
-          <div className="absolute -z-10 bottom-10 -right-20 h-72 w-72 rounded-full bg-accent/20 blur-3xl animate-float" style={{ animationDelay: "2s" }} aria-hidden />
         </div>
       </section>
 
-      {/* STATS */}
+      {/* AUDITED IMPACT STATS */}
       <StatCounter />
 
-      {/* AUDIENCE / RECRUITER SNAPSHOT */}
-      {isRecruiter ? (
-        <section className="container-wide mt-24 md:mt-32">
-          <SectionHeading
-            eyebrow="Recruiter Quick-Scan"
-            title={
-              <>
-                Role fit &amp; <span className="text-gradient">verified impact.</span>
-              </>
-            }
-            subtitle="Everything a hiring manager or recruiter needs in 60 seconds — backed by audited account restructures and full-stack tracking."
-          />
-          <div className="grid gap-6 md:grid-cols-2">
-            <GlassCard className="p-8 md:p-10">
-              <Briefcase className="h-7 w-7 text-primary mb-4" />
-              <h3 className="text-2xl font-semibold">Role Fit &amp; Ownership</h3>
-              <p className="mt-2 text-muted-foreground">
-                Hands-on media buyer + MarTech builder ready for senior IC or player-coach leadership.
+      {/* RECRUITER QUICK-SCAN */}
+      <section className="container-wide mt-24 md:mt-32">
+        <SectionHeading
+          eyebrow="Recruiter 60-Second Brief"
+          title={
+            <>
+              Role fit &amp; <span className="editorial-accent">verified</span> outcomes.
+            </>
+          }
+          subtitle="Built specifically for hiring managers and talent teams — real multi-account restructures, verified lead quality, and engineering-grade tracking."
+        />
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <GlassCard className="p-8 md:p-10 flex flex-col justify-between">
+            <div>
+              <Briefcase className="h-6 w-6 text-primary mb-4" />
+              <h3 className="text-2xl font-display font-semibold">Role Fit &amp; Engineering Edge</h3>
+              <p className="mt-2 text-sm md:text-base text-muted-foreground">
+                Hands-on media buyer + technical tracking specialist comfortable owning the full funnel solo or leading a pod.
               </p>
               <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
                 {recruiterSnapshot.roleFit.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <span className="text-primary">▸</span>
+                  <li key={item} className="flex gap-2.5">
+                    <span className="text-primary shrink-0 mt-0.5">▸</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="hero">
-                  <Link to="/resume">
-                    Full Resume <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="ghost">
-                  <Link to="/experience">Experience</Link>
-                </Button>
-                <Button asChild variant="ghost">
-                  <Link to="/about">About</Link>
-                </Button>
-              </div>
-            </GlassCard>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="hero">
+                <Link to="/resume">
+                  Open Resume / PDF <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline-glow">
+                <Link to="/experience">Full Experience</Link>
+              </Button>
+            </div>
+          </GlassCard>
 
-            <GlassCard className="p-8 md:p-10">
-              <TrendingUp className="h-7 w-7 text-accent mb-4" />
-              <h3 className="text-2xl font-semibold">Audited Campaign Outcomes</h3>
-              <p className="mt-2 text-muted-foreground">
-                Real multi-account turnarounds where efficiency improved while volume scaled.
+          <GlassCard className="p-8 md:p-10 flex flex-col justify-between">
+            <div>
+              <TrendingUp className="h-6 w-6 text-accent mb-4" />
+              <h3 className="text-2xl font-display font-semibold">Audited Campaign Turnarounds</h3>
+              <p className="mt-2 text-sm md:text-base text-muted-foreground">
+                Multi-account restructures where cost efficiency and lead volume improved in the same window.
               </p>
               <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
                 {recruiterSnapshot.verifiedOutcomes.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <span className="text-accent">▸</span>
+                  <li key={item} className="flex gap-2.5">
+                    <span className="text-accent shrink-0 mt-0.5">▸</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="hero">
-                  <Link to="/case-studies/meta-ads-fertility-full-funnel">
-                    Meta Ads Case Study <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline-glow">
-                  <Link to="/case-studies/google-ads-healthcare-restructure">Google Ads Case Study</Link>
-                </Button>
-              </div>
-            </GlassCard>
-          </div>
-        </section>
-      ) : (
-        <section className="container-wide mt-24 md:mt-32">
-          <SectionHeading
-            eyebrow="Pick your path"
-            title={
-              <>
-                Two audiences. <span className="text-gradient">One operator.</span>
-              </>
-            }
-            subtitle="Whether you're hiring for a senior role or looking for a fractional partner — here's the shortest path to what you need."
-          />
-          <div className="grid gap-6 md:grid-cols-2">
-            <GlassCard className="p-8 md:p-10 group">
-              <Briefcase className="h-7 w-7 text-primary mb-4" />
-              <h3 className="text-2xl font-semibold">I'm a Recruiter</h3>
-              <p className="mt-2 text-muted-foreground">Looking for a senior performance marketing hire? Start here.</p>
-              <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-                <li className="flex gap-2"><span className="text-primary">▸</span> 6+ years, ₹10Cr+ ad spend managed</li>
-                <li className="flex gap-2"><span className="text-primary">▸</span> Team lead + IC experience</li>
-                <li className="flex gap-2"><span className="text-primary">▸</span> Server-side tracking, GA4, HubSpot, Klaviyo</li>
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="hero"><Link to="/resume">View Resume <ArrowRight className="h-4 w-4" /></Link></Button>
-                <Button variant="outline-glow" onClick={() => setMode("recruiter")}>Switch to Recruiter View</Button>
-                <Button asChild variant="ghost"><Link to="/experience">Timeline</Link></Button>
-              </div>
-            </GlassCard>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="hero">
+                <Link to="/case-studies/meta-ads-fertility-full-funnel">
+                  Meta Ads Rebuild <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline-glow">
+                <Link to="/case-studies/google-ads-healthcare-restructure">Google Ads Rebuild</Link>
+              </Button>
+            </div>
+          </GlassCard>
+        </div>
+      </section>
 
-            <GlassCard className="p-8 md:p-10 group">
-              <Users className="h-7 w-7 text-accent mb-4" />
-              <h3 className="text-2xl font-semibold">I'm a Business</h3>
-              <p className="mt-2 text-muted-foreground">Need a fractional or freelance operator to scale profitably? Start here.</p>
-              <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-                <li className="flex gap-2"><span className="text-accent">▸</span> Audit → 30/60/90 day plan → weekly ops</li>
-                <li className="flex gap-2"><span className="text-accent">▸</span> Retainer or project-based</li>
-                <li className="flex gap-2"><span className="text-accent">▸</span> Transparent reporting, no fluff</li>
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="hero"><Link to="/services">See Services <ArrowRight className="h-4 w-4" /></Link></Button>
-                <Button asChild variant="ghost"><Link to="/case-studies">Case Studies</Link></Button>
-                <Button asChild variant="ghost"><Link to="/contact">Book a call</Link></Button>
-              </div>
-            </GlassCard>
-          </div>
-        </section>
-      )}
-
-      {/* BRANDS */}
-      <section className="container-wide mt-24 md:mt-32">
-        <p className="text-center text-xs uppercase tracking-widest text-muted-foreground mb-8">
-          Experience across brands scaling from ₹1L to ₹1Cr / month in ad spend
+      {/* VERTICALS MARQUEE */}
+      <section className="container-wide mt-24 md:mt-28">
+        <p className="text-center font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground mb-6">
+          Verticals owned across in-house healthcare &amp; 10+ agency client accounts
         </p>
         <Marquee />
       </section>
 
-      {/* CASE STUDIES */}
+      {/* FLAGSHIP CASE STUDIES */}
       <section className="container-wide mt-24 md:mt-32">
         <SectionHeading
-          eyebrow="Case studies"
+          eyebrow="Case Studies"
           title={
             <>
-              Numbers that <span className="text-gradient">actually moved.</span>
+              Numbers that <span className="editorial-accent">actually</span> moved.
             </>
           }
-          subtitle="Full breakdowns of account architecture, tracking fixes, monthly performance charts, and execution."
+          subtitle="Deep-dive breakdowns with before/after ledgers, interactive monthly SVG charts, and tracking architecture."
         />
-        <div className="grid gap-6 md:grid-cols-3">
+
+        <div className="grid gap-6 lg:grid-cols-3">
           {caseStudies.map((c) => {
-            const isDeepDive = Boolean((c as { extended?: unknown; extendedGoogle?: unknown }).extended || (c as { extendedGoogle?: unknown }).extendedGoogle);
+            const isDeepDive = Boolean(
+              (c as { extended?: unknown; extendedGoogle?: unknown }).extended ||
+                (c as { extendedGoogle?: unknown }).extendedGoogle,
+            );
             return (
               <Link key={c.slug} to={`/case-studies/${c.slug}`} className="block group">
-                <GlassCard className="h-full flex flex-col">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="rounded-full bg-secondary px-2.5 py-1 text-muted-foreground">{c.industry}</span>
-                    <span className="font-mono text-primary font-medium">{c.metric}</span>
-                  </div>
-                  {isDeepDive && (
-                    <div className="mt-3">
-                      <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent">
-                        Deep-Dive + Charts
-                      </span>
+                <GlassCard className="h-full flex flex-col justify-between p-7">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="rounded-full bg-secondary px-2.5 py-1 text-muted-foreground">{c.industry}</span>
+                      <span className="font-mono text-accent font-semibold">{c.metric}</span>
                     </div>
-                  )}
-                  <h3 className="mt-3 text-lg font-semibold group-hover:text-gradient transition-all">{c.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground flex-1">{c.summary}</p>
-                  <div className="mt-6 inline-flex items-center gap-2 text-sm text-primary">
-                    Read case study <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    {isDeepDive && (
+                      <div className="mt-3">
+                        <span className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
+                          Deep-Dive + Charts
+                        </span>
+                      </div>
+                    )}
+                    <h3 className="mt-3 text-lg font-display font-semibold leading-snug group-hover:text-primary transition-colors">
+                      {c.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">{c.summary}</p>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between text-sm text-primary font-medium">
+                    <span>Read case study</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </GlassCard>
               </Link>
@@ -293,102 +224,139 @@ export default function Index() {
         </div>
       </section>
 
-      {/* EXPERIENCE (in Recruiter mode) OR SERVICES (in Full mode) */}
-      {isRecruiter ? (
-        <section className="container-narrow mt-24 md:mt-32">
-          <SectionHeading
-            eyebrow="Career Progression"
-            title={
-              <>
-                6+ years of <span className="text-gradient">compounding ownership.</span>
-              </>
-            }
-            subtitle="From hands-on analyst to owning multi-crore budgets, MarTech infrastructure, and growth teams."
-          />
-          <Timeline />
-          <div className="mt-10 text-center">
-            <Button asChild variant="outline-glow">
-              <Link to="/resume">
-                Open printable resume <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </section>
-      ) : (
-        <section className="container-wide mt-24 md:mt-32">
-          <SectionHeading
-            eyebrow="Services"
-            title={
-              <>
-                The full <span className="text-gradient">growth stack.</span>
-              </>
-            }
-            subtitle="From first pixel to attribution model — one operator, no handoffs."
-          />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {services.map((s) => {
-              const Icon = iconMap[s.icon as keyof typeof iconMap];
-              return (
-                <GlassCard key={s.title}>
-                  <Icon className="h-6 w-6 text-primary" />
-                  <h3 className="mt-4 font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
-                </GlassCard>
-              );
-            })}
-          </div>
-          <div className="mt-10 text-center">
-            <Button asChild variant="outline-glow">
-              <Link to="/services">
-                Explore packages &amp; pricing <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </section>
-      )}
-
-      {/* TESTIMONIALS */}
+      {/* CREATIVE & BRAND PORTFOLIO SPOTLIGHT (/portfolio) */}
       <section className="container-wide mt-24 md:mt-32">
-        <SectionHeading eyebrow="Recommendations" title="What leaders &amp; founders say." />
-        <div className="grid gap-6 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <GlassCard key={t.name}>
-              <Quote className="h-6 w-6 text-primary/60" />
-              <p className="mt-4 text-base leading-relaxed">"{t.quote}"</p>
-              <div className="mt-6 flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-gradient-primary" aria-hidden />
-                <div>
-                  <div className="font-semibold text-sm">{t.name}</div>
-                  <div className="text-xs text-muted-foreground">{t.title}</div>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <SectionHeading
+            align="left"
+            className="mb-0"
+            eyebrow="Creative & Brand Portfolio"
+            title={
+              <>
+                Ad posters, reels &amp; <span className="editorial-accent">real</span> campaigns.
+              </>
+            }
+            subtitle="Media buying works best when paired with sharp creative direction. Inspect the static posters, short-form reels, and brand accounts behind the numbers."
+          />
+          <Button asChild variant="outline-glow" size="lg" className="shrink-0">
+            <Link to="/portfolio">
+              View All ({adPosters.length} Posters &amp; {adReels.length} Reels) <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          {adPosters.slice(0, 4).map((poster, i) => (
+            <Link
+              key={poster.src}
+              to="/portfolio#posters"
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-border/70 bg-card"
+            >
+              <img
+                src={poster.src}
+                alt={`Campaign ad creative preview ${i + 1}`}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+          {adReels.slice(0, 2).map((reel) => (
+            <Link key={reel.thumb} to="/portfolio#reels" className="group block">
+              <GlassCard className="p-0 overflow-hidden h-full flex items-center gap-4 pr-4">
+                <div className="relative h-24 w-36 shrink-0 overflow-hidden">
+                  <img
+                    src={reel.thumb}
+                    alt={reel.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-background/25">
+                    <PlayCircle className="h-8 w-8 text-white drop-shadow" strokeWidth={1.6} />
+                  </div>
                 </div>
-                <div className="ml-auto flex gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-primary text-primary" />
-                  ))}
+                <div className="py-3 min-w-0">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                    {reel.brand} · {reel.duration}
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium truncate group-hover:text-primary transition-colors">
+                    {reel.title}
+                  </p>
                 </div>
+              </GlassCard>
+            </Link>
+          ))}
+
+          <Link to="/portfolio#agency-era" className="group block">
+            <GlassCard className="h-full flex items-center justify-between gap-4 p-5">
+              <div className="flex -space-x-3 overflow-hidden">
+                {agencyBrands.slice(0, 4).map((b) => (
+                  <img
+                    key={b.industry}
+                    src={b.logo}
+                    alt={b.industry}
+                    loading="lazy"
+                    className="h-11 w-11 rounded-full object-cover ring-2 ring-card bg-white"
+                  />
+                ))}
+              </div>
+              <div className="text-right">
+                <p className="font-display font-semibold text-base group-hover:text-primary transition-colors">
+                  12+ Brands Scaled
+                </p>
+                <p className="text-xs text-muted-foreground">In-house + agency era →</p>
+              </div>
+            </GlassCard>
+          </Link>
+        </div>
+      </section>
+
+      {/* CAREER PROGRESSION */}
+      <section className="container-narrow mt-24 md:mt-32">
+        <SectionHeading
+          eyebrow="Career Progression"
+          title={
+            <>
+              From software engineering to <span className="editorial-accent">full-funnel</span> growth.
+            </>
+          }
+          subtitle="4 years of API & production engineering at Tech Mahindra followed by agency team leadership and high-ownership in-house performance marketing."
+        />
+        <Timeline />
+
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {education.map((edu) => (
+            <GlassCard key={edu.degree} hover={false} className="flex items-start gap-3.5 p-5">
+              <GraduationCap className="h-5 w-5 text-primary mt-1 shrink-0" />
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-primary">{edu.period}</p>
+                <h3 className="mt-1 font-display font-semibold">{edu.degree}</h3>
+                <p className="text-sm text-muted-foreground">{edu.school}</p>
               </div>
             </GlassCard>
           ))}
         </div>
       </section>
 
-      {/* SKILLS */}
+      {/* TECHNICAL & GROWTH TOOLKIT */}
       <section className="container-wide mt-24 md:mt-32">
         <SectionHeading
-          eyebrow="Skills"
+          eyebrow="Capabilities"
           title={
             <>
-              The <span className="text-gradient">toolkit.</span>
+              The growth &amp; <span className="editorial-accent">MarTech</span> toolkit.
             </>
           }
         />
-        <Tabs defaultValue="Ads" className="w-full">
+        <Tabs defaultValue="Paid Media" className="w-full">
           <TabsList className="mx-auto flex flex-wrap justify-center gap-2 bg-transparent h-auto">
             {Object.keys(skills).map((k) => (
               <TabsTrigger
                 key={k}
                 value={k}
-                className="rounded-full border border-border/60 data-[state=active]:bg-gradient-primary data-[state=active]:text-primary-foreground px-4 py-2"
+                className="rounded-full border border-border/70 data-[state=active]:bg-gradient-primary data-[state=active]:text-primary-foreground data-[state=active]:border-transparent px-4 py-2 text-sm"
               >
                 {k}
               </TabsTrigger>
@@ -396,7 +364,7 @@ export default function Index() {
           </TabsList>
           {Object.entries(skills).map(([k, arr]) => (
             <TabsContent key={k} value={k} className="mt-8">
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap justify-center gap-2.5 max-w-3xl mx-auto">
                 {arr.map((s) => (
                   <span key={s} className="rounded-full glass px-4 py-2 text-sm">
                     {s}
@@ -406,114 +374,53 @@ export default function Index() {
             </TabsContent>
           ))}
         </Tabs>
-      </section>
 
-      {/* CERTIFICATIONS */}
-      <section className="container-wide mt-24 md:mt-32">
-        <SectionHeading eyebrow="Certifications" title="Continuously certified." />
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="mt-12 flex flex-wrap justify-center gap-2.5">
           {certifications.map((c) => (
-            <span key={c} className="rounded-full border border-border/60 bg-secondary/40 backdrop-blur px-4 py-2 text-sm">
+            <span
+              key={c}
+              className="rounded-full border border-border/70 bg-secondary/50 px-4 py-1.5 text-xs font-mono text-muted-foreground"
+            >
               ✓ {c}
             </span>
           ))}
         </div>
       </section>
 
-      {/* BLOG */}
-      <section className="container-wide mt-24 md:mt-32">
-        <SectionHeading
-          eyebrow="Writing"
-          title={
-            <>
-              Notes from <span className="text-gradient">the trenches.</span>
-            </>
-          }
-        />
-        <div className="grid gap-6 md:grid-cols-3">
-          {posts.slice(0, 3).map((p) => (
-            <Link key={p.slug} to={`/blog/${p.slug}`}>
-              <GlassCard className="h-full flex flex-col">
-                <div className="text-xs text-muted-foreground flex gap-3">
-                  <span>{p.date}</span>
-                  <span>·</span>
-                  <span>{p.read}</span>
-                </div>
-                <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground flex-1">{p.excerpt}</p>
-                <div className="mt-4 inline-flex items-center gap-2 text-sm text-primary">
-                  Read <ArrowRight className="h-4 w-4" />
-                </div>
-              </GlassCard>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ */}
+      {/* RECRUITER FAQ */}
       <section className="container-narrow mt-24 md:mt-32">
-        <SectionHeading
-          eyebrow={isRecruiter ? "Recruiter FAQ" : "FAQ"}
-          title={isRecruiter ? "Hiring &amp; role fit questions." : "Common questions."}
-        />
+        <SectionHeading eyebrow="Recruiter FAQ" title="Role fit &amp; screening questions." />
         <Accordion type="single" collapsible className="w-full">
-          {activeFaqs.map((f, i) => (
-            <AccordionItem key={f.q} value={`i-${i}`} className="glass rounded-2xl mb-3 border-0 px-6">
-              <AccordionTrigger className="text-left hover:no-underline">{f.q}</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+          {recruiterFaqs.map((f, i) => (
+            <AccordionItem key={f.q} value={`faq-${i}`} className="glass rounded-2xl mb-3 border px-6">
+              <AccordionTrigger className="text-left hover:no-underline font-medium">{f.q}</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground leading-relaxed">{f.a}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
       </section>
 
-      {/* CTA */}
+      {/* HIRING CTA */}
       <section className="container-wide mt-24 md:mt-32">
         <div className="relative overflow-hidden rounded-3xl glass-strong p-10 md:p-16 text-center">
-          <div className="absolute inset-0 bg-gradient-hero opacity-60 pointer-events-none" aria-hidden />
-          <div className="relative">
-            <Sparkles className="h-8 w-8 mx-auto text-primary" />
-            <h2 className="mt-4 text-3xl md:text-5xl font-display font-semibold tracking-tight text-balance">
-              {isRecruiter ? (
-                <>
-                  Hiring for your <span className="text-gradient">growth team?</span>
-                </>
-              ) : (
-                <>
-                  Let's build your <span className="text-gradient">next growth chapter.</span>
-                </>
-              )}
+          <div className="absolute inset-0 bg-gradient-hero opacity-70 pointer-events-none" aria-hidden />
+          <div className="relative max-w-2xl mx-auto">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Hiring for your growth team?</p>
+            <h2 className="mt-3 text-3xl md:text-5xl font-display font-semibold tracking-tight text-balance">
+              Let&apos;s discuss how I can own <span className="editorial-accent">measurable</span> pipeline for your team.
             </h2>
-            <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-              {isRecruiter
-                ? "Explore my full resume, review audited account turnarounds, or reach out directly to schedule an interview."
-                : "Whether it's a full-time seat or a fractional engagement — the fastest way to start is a 20-minute call."}
+            <p className="mt-4 text-muted-foreground">
+              Save or print my resume as a clean PDF, or reach out directly to schedule an introductory conversation.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              {isRecruiter ? (
-                <>
-                  <Button asChild variant="hero" size="xl">
-                    <Link to="/resume">
-                      View Resume <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline-glow" size="xl">
-                    <Link to="/contact">Schedule Interview</Link>
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button asChild variant="hero" size="xl">
-                    <Link to="/contact">
-                      Get in touch <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline-glow" size="xl">
-                    <a href={site.calendly} target="_blank" rel="noreferrer">
-                      Book a call
-                    </a>
-                  </Button>
-                </>
-              )}
+              <Button asChild variant="hero" size="xl">
+                <Link to="/resume">
+                  View Printable Resume <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline-glow" size="xl">
+                <Link to="/contact">Schedule Interview</Link>
+              </Button>
             </div>
           </div>
         </div>

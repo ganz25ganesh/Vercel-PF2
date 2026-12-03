@@ -11,7 +11,7 @@ const GlassCard = forwardRef<HTMLDivElement, Props>(({ className, hover = true, 
     ref={ref}
     className={cn(
       "glass rounded-2xl p-6",
-      hover && "transition-all duration-300 hover:-translate-y-1 hover:border-white/10 hover:bg-card/60",
+      hover && "transition-all duration-300 hover:-translate-y-1 hover:border-foreground/15 hover:bg-card/90",
       glow && "shadow-glow",
       className,
     )}
