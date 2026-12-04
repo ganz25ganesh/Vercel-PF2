@@ -1,16 +1,22 @@
-# Gani — Performance Marketing & MarTech Portfolio (`Vercel-PF2`)
+# Ganesh Nagaraj — Performance Marketing & MarTech Recruiter Portfolio (`Vercel-PF2`)
 
-Dark & light mode portfolio built with **React 18 + Vite + TypeScript + Tailwind CSS + Framer Motion**, featuring dual audience modes (**Recruiter View** & **Full Site View**).
+Recruiter-focused portfolio blending deep-dive campaign case studies (`portfolio-dark-light`) with the creative & brand showcase and career timeline (`gani-growth-engine`), built with **React 18 + Vite + TypeScript + Tailwind CSS + Framer Motion**.
 
 ## Highlights
 
-- **Dual View Modes (`Recruiter` | `Full Site`)**:
-  - **Recruiter Mode** *(default, or `?mode=recruiter`)*: Tailored for hiring managers and talent teams — highlights Role Fit, Audited Campaign Outcomes, Career Timeline, Printable/PDF Resume (`/resume`), and Recruiter FAQs while hiding freelance service packages.
-  - **Full Site Mode** *(switchable in header/footer, or `?mode=full`)*: Preserves all sections including Freelance Services, Process, and Pricing tiers (`/services`).
-- **Dark & Light Theme Toggle**: Persistent `dark` / `light` HSL theme system (`gani-theme`).
-- **Deep-Dive Case Studies**: Interactive SVG charts, before/after ledgers, and monthly performance tables (`/case-studies/meta-ads-fertility-full-funnel`, `/case-studies/google-ads-healthcare-restructure`).
-- **Centralized Content**: All profile details, stats, experience, case studies, skills, certifications, and FAQs live in `src/data/site.ts`.
-- **Vercel-Ready SPA Routing**: Includes `vercel.json` rewrite rules and `npx tsx` sitemap generation.
+- **100% Recruiter-Focused (Zero Commercial / Freelance Clutter)**:
+  - Purpose-built for hiring managers, talent acquisition teams, and growth leaders evaluating full-time roles.
+  - Includes 60-second Role Fit & Audited Outcomes brief, Recruiter FAQs, and a 1-click printable/PDF CV (`/resume`).
+- **Deep-Dive Audited Case Studies (`/case-studies`)**:
+  - **Meta Ads Healthcare Rebuild** (`/case-studies/meta-ads-fertility-full-funnel`): Before/after ledger (`CPL ▼ 60%`, `9.3×` monthly leads) + interactive monthly leads/CPL SVG chart.
+  - **Google Ads Multi-Account Rebuild** (`/case-studies/google-ads-healthcare-restructure`): Before/after ledger (`Cost/call ▼ 73%`, `Calls ▲ 104%`), monthly cost-per-call SVG chart, dual reallocation SVG chart, and 11-month performance table.
+  - **Agency Multi-Brand Leadership** (`/case-studies/multi-brand-agency-growth-leadership`): Leading a 17-member pod across 10+ client brands (`CPA ▼ 28%`, `Qualified leads ▲ 35%`).
+- **Visual Creative & Brand Portfolio (`/portfolio`)**:
+  - **24 Ad Posters** in a responsive bento grid with keyboard-accessible Lightbox (`ArrowLeft`/`ArrowRight`/`Escape`).
+  - **8 Short-Form Ad Reels** (`Eat at Home`, `Aarzoo`) with storyboard preview modal.
+  - **In-House Growth Operations** (Organic + Inorganic hospital growth) & **11 Agency Era Brand Stories**.
+- **Dark & Warm-Light Theme Toggle**: Persistent `dark` / `light` HSL design system (`gani-theme`) with print stylesheet support (`@media print`).
+- **Centralized Content**: All profile details, case studies, portfolio creatives, experience, education, skills, and recruiter FAQs live in `src/data/site.ts`.
 
 ## Local Development
 

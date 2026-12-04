@@ -11,23 +11,18 @@ interface Props {
 
 export default function SectionHeading({ eyebrow, title, subtitle, align = "center", className }: Props) {
   return (
-    <div className={cn(
-      "space-y-4 mb-12 md:mb-16",
-      align === "center" ? "text-center max-w-3xl mx-auto" : "max-w-3xl",
-      className,
-    )}>
+    <div
+      className={cn(
+        "space-y-3 mb-12 md:mb-14",
+        align === "center" ? "text-center max-w-3xl mx-auto" : "max-w-3xl",
+        className,
+      )}
+    >
       {eyebrow && (
-        <div className={cn("inline-flex items-center gap-2 rounded-full border border-border/60 bg-secondary/50 px-3 py-1 text-xs font-medium text-muted-foreground", align === "center" ? "mx-auto" : "")}>
-          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-glow-pulse" />
-          {eyebrow}
-        </div>
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary font-medium">{eyebrow}</p>
       )}
-      <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-balance">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="text-base md:text-lg text-muted-foreground text-balance">{subtitle}</p>
-      )}
+      <h2 className="text-3xl md:text-5xl font-display font-semibold tracking-tight text-balance">{title}</h2>
+      {subtitle && <p className="text-base md:text-lg text-muted-foreground text-balance leading-relaxed">{subtitle}</p>}
     </div>
   );
 }
